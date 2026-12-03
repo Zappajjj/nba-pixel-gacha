@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBA 1K · 一千分之一</title>
+<meta name="description" content="NBA 1K 球星抽卡 Demo：1000 位真实球星，卡通肖像，球风匹配提升命中率。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23e8721f'/%3E%3Cg fill='none' stroke='%233a1606' stroke-width='4'%3E%3Ccircle cx='50' cy='50' r='46'/%3E%3Cpath d='M50 4v92M4 50h92M18 14c18 16 18 56 0 72M82 14c-18 16-18 56 0 72'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="page">
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHome">
+      <span class="brand-mark">NBA<span>1K</span></span>
+      <span class="brand-sub">PIXEL LEGENDS</span>
+    </a>
+    <div class="topbar-actions">
+      <button class="wallet" id="trainBtn" title="点开答题，答对一题 +1000 积分">
+        <span class="coin-dot"></span>
+        <b id="coinCount">1,000</b>
+        <em id="trainReward">答题 +1000</em>
+      </button>
+      <button class="ghost-btn" id="soundBtn">音效 开</button>
+      <button class="ghost-btn" id="resetBtn">重置</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="主导航">
+    <button class="tab active" data-view="gacha">抽卡</button>
+    <button class="tab" data-view="collection">图鉴</button>
+    <button class="tab" data-view="rates">概率</button>
+  </nav>
+
+  <main>
+    <!-- ======== 抽卡 ======== -->
+    <section id="view-gacha" class="view active">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" id="heroEyebrow">NBA · 2026-27 · 1000 位球星</p>
+          <h1 class="display">一千分之一</h1>
+          <p class="lede">从真实球星里，抽中属于你的那一个。<br>写下你的球风，概率会向偏爱的方向倾斜。</p>
+          <div class="hero-meta">
+            <div><b id="heroPlayerCount">1000</b><span>球星</span></div>
+            <div><b id="heroOwnedCount">0</b><span>已收集</span></div>
+            <div><b id="heroSsrCount">0</b><span>SSR</span></div>
+            <div><b id="pityText">0 / 80</b><span>SSR 保底</span></div>
+          </div>
+          <div class="pity-track"><i id="pityBar"></i></div>
+        </div>
+
+        <div class="pack-stage">
+          <div class="pack" id="pack" role="button" tabindex="0" aria-label="NBA 1K 卡包，向上拖动撕开">
+            <div class="pack-glow" aria-hidden="true"></div>
+
+            <div class="pack-tear" id="packTear">
+              <span class="tear-label">向上拖动 · 撕开</span>
+              <svg class="tear-edge" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 0 L300 0 L300 12 L290 0 L280 12 L270 0 L260 12 L250 0 L240 12 L230 0 L220 12 L210 0 L200 12 L190 0 L180 12 L170 0 L160 12 L150 0 L140 12 L130 0 L120 12 L110 0 L100 12 L90 0 L80 12 L70 0 L60 12 L50 0 L40 12 L30 0 L20 12 L10 0 Z"/>
+              </svg>
+            </div>
+
+            <div class="pack-body">
+              <div class="pack-top">
+                <span class="pack-series">SEASON · 2026-27</span>
+                <span class="pack-code">NO. 1K-001</span>
+              </div>
+
+              <div class="pack-ball" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <radialGradient id="bball" cx="36%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#ffc06a"/>
+                      <stop offset="52%" stop-color="#ef8426"/>
+                      <stop offset="100%" stop-color="#a8450d"/>
+                    </radialGradient>
+                  </defs>
+                  <circle cx="60" cy="60" r="55" fill="url(#bball)"/>
+                  <g fill="none" stroke="#3a1606" stroke-width="3.2" opacity=".8">
+                    <circle cx="60" cy="60" r="55"/>
+                    <path d="M60 5v110M5 60h110"/>
+                    <path d="M22 18c22 20 22 64 0 84"/>
+                    <path d="M98 18c-22 20-22 64 0 84"/>
+                    <path d="M8 38c26 12 78 12 104 0" opacity=".55"/>
+                    <path d="M8 82c26-12 78-12 104 0" opacity=".55"/>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="pack-title">NBA<span>1K</span></div>
+              <div class="pack-sub">PIXEL LEGENDS · 基础包</div>
+
+              <div class="pack-odds">
+                <span data-r="N">N</span>
+                <span data-r="R">R</span>
+                <span data-r="SR">SR</span>
+                <span data-r="SSR">SSR</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pack-actions">
+            <button class="primary-btn" id="pull1Btn">
+              <span>撕开 · 单抽</span>
+              <em><span class="coin-dot small"></span>100</em>
+            </button>
+            <button class="dark-pill" id="pull10Btn">
+              <span>十连</span>
+              <em>×10 · <span class="coin-dot small"></span>900</em>
+            </button>
+          </div>
+          <p class="pack-tip">按住卡包封口向上拖动，或直接点击按钮</p>
+        </div>
+      </div>
+
+      <section class="style-panel">
+        <div class="section-head">
+          <div>
+            <h2>我的球风</h2>
+            <p>最多 3 个关键词 · 匹配标签会提高命中率，但不改变基础稀有度概率</p>
+          </div>
+          <span class="section-count" id="styleCoverage">全池契合 0 位</span>
+        </div>
+        <div id="styleChips" class="chips"></div>
+        <div class="style-row">
+          <input id="styleInput" maxlength="10" placeholder="也可以输入自定义球风，例如：三分、大心脏、控球">
+          <button class="outline-btn" id="addStyleBtn">添加</button>
+          <button class="text-btn" id="clearStylesBtn">清空</button>
+        </div>
+        <div id="activeStyles" class="active-styles"></div>
+      </section>
+
+      <section class="recent-panel">
+        <div class="section-head">
+          <h2>最近选秀</h2>
+          <span class="section-count" id="totalPullsText">累计 0 抽</span>
+        </div>
+        <div id="recentList" class="recent-list"></div>
+        <p id="recentEmpty" class="empty">还没有抽到球星，去撕开第一包吧。</p>
+      </section>
+    </section>
+
+    <!-- ======== 图鉴 ======== -->
+    <section id="view-collection" class="view">
+      <div class="section-head big">
+        <div>
+          <h2>球星图鉴</h2>
+          <p>真实姓名 · 所属球队 · 球衣号码 · 像素肖像</p>
+        </div>
+        <span class="section-count" id="colProgressText">已收集 0 / 1000</span>
+      </div>
+
+      <div class="collection-progress"><i id="colProgressBar"></i></div>
+      <div id="colRarityStats" class="rarity-stats"></div>
+
+      <div class="collection-tools">
+        <input id="searchInput" type="search" placeholder="搜索球星 / 球队，如：Kobe、Lakers">
+        <select id="sortSelect">
+          <option value="rarity">按稀有度</option>
+          <option value="ovr">按能力值</option>
+          <option value="name">按姓名</option>
+          <option value="team">按球队</option>
+        </select>
+        <label class="switch"><input type="checkbox" id="ownedOnly"><span>只看已拥有</span></label>
+      </div>
+
+      <div id="rarityFilter" class="chips filter-chips"></div>
+      <div id="collectionGrid" class="collection-grid"></div>
+      <div id="pager" class="pager"></div>
+    </section>
+
+    <!-- ======== 概率 ======== -->
+    <section id="view-rates" class="view">
+      <div class="section-head big">
+        <div>
+          <h2>抽卡概率</h2>
+          <p>先决定稀有度，再在池内抽人。球风只影响池内权重，不改变基础概率。</p>
+        </div>
+      </div>
+
+      <div class="rates-card">
+        <div class="rate-row head">
+          <span>稀有度</span><span>基础概率</span><span>卡池人数</span><span>说明</span>
+        </div>
+        <div class="rate-row" data-r="SSR">
+          <span class="r-tag ssr">SSR</span><span class="rate-num">1%</span><span id="poolSSR">—</span><span>传说级球星，80 抽保底</span>
+        </div>
+        <div class="rate-row" data-r="SR">
+          <span class="r-tag sr">SR</span><span class="rate-num">9%</span><span id="poolSR">—</span><span>全明星级，十连必出 SR 或以上</span>
+        </div>
+        <div class="rate-row" data-r="R">
+          <span class="r-tag r">R</span><span class="rate-num">25%</span><span id="poolR">—</span><span>稳定轮换</span>
+        </div>
+        <div class="rate-row" data-r="N">
+          <span class="r-tag n">N</span><span class="rate-num">65%</span><span id="poolN">—</span><span>年轻拼图与角色球员</span>
+        </div>
+      </div>
+
+      <div class="rate-notes">
+        <h3>球风加成</h3>
+        <p>在既定稀有度池内，命中 1 / 2 / 3 个球风标签的球星，权重分别约为普通球星的 <b>3× / 9× / 12×</b>。</p>
+        <h3>保底规则</h3>
+        <p>十连至少一张 SR 及以上；填写有效球风时，十连至少一张契合球风；连续 80 抽未出 SSR，下一抽必出 SSR。</p>
+        <h3>重复卡</h3>
+        <p>重复球星会自动折算球票：N 10 / R 25 / SR 100 / SSR 600。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>NBA 1K · 个人学习 Demo，非商业用途。球员头像版权归 NBA / ESPN 及各球队所有。</p>
+  </footer>
+</div>
+
+<!-- ======== 抽卡结果 ======== -->
+<div class="overlay" id="pullOverlay" aria-hidden="true">
+  <div class="overlay-inner">
+    <header class="overlay-head">
+      <div>
+        <p class="eyebrow" id="pullEyebrow">PACK OPENED</p>
+        <h2 id="pullTitle">本次选秀</h2>
+        <p id="pullSubtitle" class="muted">点击卡片翻开</p>
+      </div>
+      <button class="icon-btn" id="pullCloseBtn" aria-label="关闭">×</button>
+    </header>
+
+    <div id="pullGrid" class="pull-grid"></div>
+
+    <footer class="overlay-foot">
+      <p id="pullSummary" class="pull-summary"></p>
+      <div class="overlay-actions">
+        <button class="text-btn" id="skipBtn">全部展开</button>
+        <button class="outline-btn" id="pullBackBtn">收起</button>
+        <button class="primary-btn compact" id="pullAgainBtn">再抽一次</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ======== 球星详情 ======== -->
+<div class="overlay" id="detailOverlay" aria-hidden="true">
+  <div class="detail-panel" id="detailContent"></div>
+</div>
+
+<!-- ======== NBA 常识答题 ======== -->
+<div class="overlay" id="quizOverlay" aria-hidden="true">
+  <div class="quiz-panel">
+    <header class="quiz-head">
+      <div>
+        <p class="eyebrow">NBA TRIVIA</p>
+        <h2>NBA 常识挑战</h2>
+        <p class="muted">答对一题 +1000 积分 · 题库 1000 题</p>
+      </div>
+      <button class="icon-btn" id="quizCloseBtn" aria-label="关闭">×</button>
+    </header>
+
+    <div class="quiz-meta">
+      <span id="quizProgress">第 1 题</span>
+      <span id="quizStreak">已答对 0 题</span>
+    </div>
+
+    <h3 class="quiz-question" id="quizQuestion">加载中…</h3>
+    <div class="quiz-options" id="quizOptions"></div>
+    <p class="quiz-feedback" id="quizFeedback"></p>
+
+    <footer class="quiz-foot">
+      <span class="quiz-hint">答对自动加 1000 积分</span>
+      <button class="primary-btn compact" id="quizNextBtn">下一题</button>
+    </footer>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/data-real.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
