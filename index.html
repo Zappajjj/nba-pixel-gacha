@@ -18,10 +18,10 @@
       <span class="brand-sub">PIXEL LEGENDS</span>
     </a>
     <div class="topbar-actions">
-      <button class="wallet" id="trainBtn" title="点开答题，答对一题 +1000 积分">
+      <button class="wallet" id="trainBtn" title="点开猜球星，答对一题 +1000 积分">
         <span class="coin-dot"></span>
         <b id="coinCount">1,000</b>
-        <em id="trainReward">答题 +1000</em>
+        <em id="trainReward">猜球星 +1000</em>
       </button>
       <button class="ghost-btn" id="soundBtn">音效 开</button>
       <button class="ghost-btn" id="resetBtn">重置</button>
@@ -244,30 +244,31 @@
   <div class="detail-panel" id="detailContent"></div>
 </div>
 
-<!-- ======== NBA 常识答题 ======== -->
+<!-- ======== 猜猜我是谁 ======== -->
 <div class="overlay" id="quizOverlay" aria-hidden="true">
   <div class="quiz-panel">
     <header class="quiz-head">
       <div>
-        <p class="eyebrow">NBA TRIVIA</p>
-        <h2>NBA 常识挑战</h2>
-        <p class="muted">答对一题 +1000 积分 · 题库 1000 题</p>
+        <p class="eyebrow">GUESS WHO · NBA</p>
+        <h2>猜猜我是谁</h2>
+        <p class="muted">5 条线索 · 猜出这位球星 · 答对 +1000 积分</p>
       </div>
       <button class="icon-btn" id="quizCloseBtn" aria-label="关闭">×</button>
     </header>
 
     <div class="quiz-meta">
-      <span id="quizProgress">第 1 题</span>
-      <span id="quizStreak">已答对 0 题</span>
+      <span id="quizProgress">题库加载中…</span>
+      <span id="quizStreak">本轮已答对 0 题</span>
     </div>
 
-    <h3 class="quiz-question" id="quizQuestion">加载中…</h3>
+    <h3 class="quiz-question" id="quizQuestion">根据下面 5 条线索，猜出这位球星是谁</h3>
+    <ul class="quiz-clues" id="quizClues"></ul>
     <div class="quiz-options" id="quizOptions"></div>
     <p class="quiz-feedback" id="quizFeedback"></p>
 
     <footer class="quiz-foot">
       <span class="quiz-hint">答对自动加 1000 积分</span>
-      <button class="primary-btn compact" id="quizNextBtn">下一题</button>
+      <button class="primary-btn compact" id="quizNextBtn">下一位</button>
     </footer>
   </div>
 </div>

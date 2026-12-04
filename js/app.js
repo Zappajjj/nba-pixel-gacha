@@ -43,6 +43,7 @@
     el.quizProgress = $("#quizProgress");
     el.quizStreak = $("#quizStreak");
     el.quizQuestion = $("#quizQuestion");
+    el.quizClues = $("#quizClues");
     el.quizOptions = $("#quizOptions");
     el.quizFeedback = $("#quizFeedback");
     el.quizNextBtn = $("#quizNextBtn");
@@ -510,23 +511,25 @@
     el.detailOverlay.setAttribute("aria-hidden", "true");
   }
 
-  /* ---------------- NBA 常识答题 ---------------- */
+  /* ---------------- 猜猜我是谁 ---------------- */
 
   var QUIZ_REWARD = 1000;
   var quizRound = null;
   var quizAnsweredTotal = 0;
+  var lastQuizName = null;
 
   function quizPool() {
-    return Array.isArray(window.NBA_QUIZ) ? window.NBA_QUIZ : [];
+    return window.NBA_GUESS || null;
   }
 
   function openQuiz() {
     var pool = quizPool();
-    if (!pool.length) {
+    if (!pool || !pool.poolSize) {
       toast("题库加载失败，请刷新页面", "error");
       return;
     }
     quizAnsweredTotal = 0;
+    lastQuizName = null;
     el.quizOverlay.classList.add("show");
     el.quizOverlay.setAttribute("aria-hidden", "false");
     nextQuiz();
@@ -539,14 +542,19 @@
 
   function nextQuiz() {
     var pool = quizPool();
-    if (!pool.length) return;
-    var q = pool[Math.floor(Math.random() * pool.length)];
+    if (!pool) return;
+    var q = pool.next(lastQuizName);
+    if (!q) return;
+    lastQuizName = q.name;
     quizRound = { q: q, answered: false };
-    el.quizQuestion.textContent = q.q;
+    el.quizQuestion.textContent = "根据下面 5 条线索，猜出这位球星是谁";
     el.quizFeedback.className = "quiz-feedback";
     el.quizFeedback.textContent = "";
-    el.quizProgress.textContent = "题库 " + pool.length + " 题";
+    el.quizProgress.textContent = "题库 " + pool.poolSize + " 题 · " + pool.curatedCount + " 位传奇";
     el.quizStreak.textContent = "本轮已答对 " + quizAnsweredTotal + " 题";
+    el.quizClues.innerHTML = q.clues.map(function (c, i) {
+      return '<li class="quiz-clue"><span class="clue-no">' + (i + 1) + '</span><span class="clue-body"><b>' + esc(c.label) + '</b><span>' + esc(c.text) + '</span></span></li>';
+    }).join("");
     el.quizOptions.innerHTML = q.options.map(function (opt, i) {
       return '<button type="button" class="quiz-option" data-i="' + i + '"><span class="idx">' + "ABCD"[i] + "</span><span>" + esc(opt) + "</span></button>";
     }).join("");
@@ -573,12 +581,12 @@
       P.sfx.coin();
       P.sfx.ssr();
       el.quizFeedback.className = "quiz-feedback ok";
-      el.quizFeedback.textContent = "回答正确，+" + QUIZ_REWARD + " 积分！";
+      el.quizFeedback.textContent = "猜对了！他就是「" + q.options[q.answer] + "」，+" + QUIZ_REWARD + " 积分！";
       el.quizStreak.textContent = "本轮已答对 " + quizAnsweredTotal + " 题";
     } else {
       P.sfx.back();
       el.quizFeedback.className = "quiz-feedback bad";
-      el.quizFeedback.textContent = "答错了，正确答案是「" + q.options[q.answer] + "」";
+      el.quizFeedback.textContent = "猜错了，正确答案是「" + q.options[q.answer] + "」";
     }
   }
 
@@ -844,7 +852,7 @@
 
     bindEvents();
 
-    if (el.trainReward) el.trainReward.textContent = "答题 +" + QUIZ_REWARD;
+    if (el.trainReward) el.trainReward.textContent = "猜球星 +" + QUIZ_REWARD;
 
     window.__NBA1K = {
       state: state,
